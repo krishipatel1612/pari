@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Our Timeline 💞</title>
+  <style>
+    .timeline-item{margin:18px;padding:14px;border-left:4px solid #ff99bb;background:rgba(255,20,147,0.08);border-radius:8px;transition:all 0.3s ease}
+    .timeline-item:hover{transform:translateX(8px);box-shadow:0 6px 18px rgba(255,20,147,0.3)}
+    .timeline-date{font-weight:bold;color:#ff99bb;font-size:16px}
+  </style>
+</head>
+<body class="theme-timeline">
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+  <h2>Our Beautiful Timeline 💫</h2>
+
+  <div class="timeline-item" onclick="sparkle(event)">
+    <div class="timeline-date">First Meeting</div>
+    <p>The moment we became friends 💕</p>
+  </div>
+
+  
+
+  <div class="timeline-item" onclick="sparkle(event)">
+    <div class="timeline-date">Inside Jokes Begin</div>
+    <p>When we started laughing at our own jokes 😂</p>
+  </div>
+
+  <div class="timeline-item" onclick="sparkle(event)">
+    <div class="timeline-date">Best Friend Forever</div>
+    <p>The day we promised to stay forever 💖</p>
+  </div>
+
+  <div class="timeline-item" onclick="sparkle(event)">
+    <div class="timeline-date">Today & Always</div>
+    <p>Creating more beautiful memories every day ✨</p>
+  </div>
+
+  <br><a href="bff.html"><button>Back</button></a>
+
+  <script>
+    // Unique emoji rain for timeline with effects
+    function createTimelineEmoji(){
+      const emojis=['💫','⭐','🌟','✨','💖'];
+      const effects=['','sway','spin','bounce','float','pulse'];
+      const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+      const heart=document.createElement("div");
+      heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+      heart.innerHTML=emoji;
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=Math.random()*20+15+"px";
+      heart.style.animationDuration=Math.random()*3+2+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove();},5000);
+    }
+    setInterval(createTimelineEmoji,600);
+
+    // Sparkle effect on click
+    function sparkle(e){
+      for(let i=0;i<8;i++){
+        const sparkles=['','alt','rise','spin','wave'];
+        const spark=document.createElement("div");
+        spark.classList.add("sparkle",sparkles[Math.floor(Math.random()*sparkles.length)]);
+        spark.innerHTML="💕";
+        spark.style.left=(e.pageX+Math.cos(i*Math.PI/4)*40)+"px";
+        spark.style.top=(e.pageY+Math.sin(i*Math.PI/4)*40)+"px";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},1500);
+      }
+    }
+  </script>
+
+</body>
+</html>

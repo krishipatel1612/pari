@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>No Escape 😜</title>
+
+<style>
+body{
+margin:0;
+overflow:hidden;
+text-align:center;
+font-family:cursive;
+background:linear-gradient(45deg,#ff66b2,#ff1493);
+color:white;
+}
+
+h2{
+margin-top:80px;
+}
+
+button{
+padding:12px 20px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff1493;
+position:absolute;
+cursor:pointer;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:white;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+.spark{
+position:fixed;
+color:yellow;
+font-size:12px;
+animation:sparkle 1s linear forwards;
+}
+
+@keyframes sparkle{
+0%{opacity:1; transform:scale(1);}
+100%{opacity:0; transform:scale(2);}
+}
+</style>
+</head>
+<body class="theme-escape">
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<h2>You Think You Can Escape? 😂💖</h2>
+<p>Try clicking the button if you can 😜</p>
+
+<button id="escapeBtn" onmouseover="moveButton()">Escape 🏃‍♂️</button>
+<a href="rating.html" id="ratingLink" style="display:none"><button>Rating ⭐</button></a>
+<script>
+
+// Moving Button
+function moveButton(){
+let btn=document.getElementById("escapeBtn");
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+}
+
+// Heart Rain
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+heart.style.animationDuration=Math.random()*3+2+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,300);
+
+// Spark Effect on Click Anywhere
+document.addEventListener("click", function(e){
+const spark=document.createElement("div");
+spark.classList.add("spark");
+spark.innerHTML="✨";
+spark.style.left=e.pageX+"px";
+spark.style.top=e.pageY+"px";
+document.body.appendChild(spark);
+setTimeout(()=>{spark.remove();},1000);
+});
+
+// Final Popup
+setTimeout(function(){
+alert("Escape Impossible 😜💖 You Are Stuck With Krishi Forever!");
+// Show rating button after popup
+document.getElementById('ratingLink').style.display='inline-block';
+},7000);
+
+</script>
+
+</body>
+</html>

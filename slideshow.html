@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Photo Slideshow 💞</title>
+</head>
+<body class="theme-slideshow">
+
+<script src="audio-manager.js"></script>
+
+  <h2>Photo Slideshow</h2>
+
+  <div style="max-width:820px;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px">
+    <div style="width:100%;height:460px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,0.25);background:rgba(255,255,255,0.03)">
+      <img id="slide" src="images/photo1.jpg" style="width:100%;height:100%;object-fit:cover;">
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <button onclick="prev()">Prev</button>
+      <button onclick="next()">Next</button>
+      <button onclick="toggleAuto()" id="autoBtn">Auto Play</button>
+    </div>
+  </div>
+
+  <br><a href="memories.html"><button>Back to Memories</button></a>
+
+  <script>
+  const images = ['images/photo1.jpg','images/photo2.jpg','images/photo3.jpg'];
+  let idx=0; let timer=null;
+  const slide=document.getElementById('slide');
+
+  function show(){
+    slide.classList.add('fade-in');
+    setTimeout(()=>slide.classList.remove('fade-in'),600);
+    slide.src = images[idx];
+  }
+
+  function next(){ idx = (idx+1) % images.length; show(); }
+  function prev(){ idx = (idx-1+images.length) % images.length; show(); }
+
+  function toggleAuto(){
+    const btn=document.getElementById('autoBtn');
+    if(timer){ clearInterval(timer); timer=null; btn.textContent='Auto Play'; }
+    else{ timer=setInterval(next,3000); btn.textContent='Stop Auto'; }
+  }
+
+  // start with first image
+  show();
+  </script>
+
+</body>
+</html>

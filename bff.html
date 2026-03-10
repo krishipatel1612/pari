@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>BFF Page</title>
+<style>
+body{background:#ff80bf;text-align:center;font-family:cursive;color:white;}
+button{padding:10px 20px;border:none;border-radius:20px;background:white;color:#ff1493;}
+</style>
+</head>
+<body class="theme-bff">
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+<br><br><br>
+
+<h2>Best Friend Vibes 💖</h2>
+
+<p>
+You're my best friend,<br>
+Crazy but PERMANENT 😂💕<br><br>
+
+When you laugh, the world feels perfect,<br>
+When you're sad, I worry too 😜💗<br><br>
+
+You're silly, but you're MY favorite silly 💕
+</p>
+
+<p>💪 Friendship Level: Unbreakable & Lifetime 😌</p>
+
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:16px 0">
+  <a href="timeline.html"><button>Timeline 💫</button></a>
+  <a href="messages.html"><button>Messages 💌</button></a>
+ 
+  <a href="aboutus.html"><button>Our Story 💖</button></a>
+  <a href="game.html"><button>Play Game 🎮</button></a>
+</div>
+
+<script>
+// Unique emoji rain for BFF page with effects
+function createEmoji(){
+  const emojis=['💖','💕','💝','💗','💓','💞','🎁'];
+  const effects=['','sway','spin','bounce','float','pulse'];
+  const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+  const heart=document.createElement("div");
+  heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+  heart.innerHTML=emoji;
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*22+16+"px";
+  heart.style.animationDuration=Math.random()*3+2+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createEmoji,550);
+</script>
+
+</body>
+</html>

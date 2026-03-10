@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Our Story 💖</title>
+  <style>
+    .story-section{max-width:720px;background:rgba(168,230,232,0.08);padding:18px;border-radius:12px;margin:16px auto;border-left:4px solid #a8e6e8;cursor:pointer;transition:all 0.3s ease}
+    .story-section:hover{box-shadow:0 8px 24px rgba(168,230,232,0.3);transform:scale(1.01)}
+    .story-title{font-size:20px;font-weight:bold;color:#a8e6e8;margin-bottom:8px}
+  </style>
+</head>
+<body class="theme-aboutus">
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+  <h2>How It All Started 💕</h2>
+
+  <div class="story-section" onclick="sparkle(event)">
+    <div class="story-title">The Beginning</div>
+    <p>It all started with a simple hello. What we didn't know was that this meeting would change our lives forever. From that moment, we became more than friends—we became family. 💫</p>
+  </div>
+
+  <div class="story-section" onclick="sparkle(event)">
+    <div class="story-title">Growing Together</div>
+    <p>We've laughed until we couldn't breathe, cried on each other's shoulders, and celebrated every victory together. Through ups and downs, we've always had each other's back. That's the foundation of our bond. 🤝</p>
+  </div>
+
+  <div class="story-section" onclick="sparkle(event)">
+    <div class="story-title">Silly Moments That Matter</div>
+    <p>The inside jokes that nobody else understands, the random adventures at midnight, the embarrassing moments we'll never tell anyone about—these are the threads that weave our friendship together. And we wouldn't trade them for anything. 😂</p>
+  </div>
+
+  <div class="story-section" onclick="sparkle(event)">
+    <div class="story-title">Forever Promise</div>
+    <p>Life will bring changes and challenges, but one thing will always remain constant: this friendship. Through distance, time, and life's unpredictability, we made a promise to each other. A promise that we're in this together, always. 💖</p>
+  </div>
+
+  <div class="story-section" onclick="sparkle(event)">
+    <div class="story-title">Why This Website?</div>
+    <p>This is my way of saying thank you. Thank you for being YOU. For being patient with my flaws, for celebrating my victories, and for never ever giving up on me. You are my person, and this gift is a small token of my infinite gratitude. 💌</p>
+  </div>
+
+  <br><a href="bff.html"><button>Back Home</button></a>
+
+  <script>
+    // Unique emoji rain for aboutus with effects
+    function createAboutEmoji(){
+      const emojis=['💞','💖','🌹','✨','💕'];
+      const effects=['','sway','spin','bounce','float','pulse'];
+      const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+      const heart=document.createElement("div");
+      heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+      heart.innerHTML=emoji;
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=Math.random()*22+16+"px";
+      heart.style.animationDuration=Math.random()*3+2.5+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove();},5500);
+    }
+    setInterval(createAboutEmoji,650);
+
+    // Sparkle effect on click
+    function sparkle(e){
+      for(let i=0;i<15;i++){
+        const sparkles=['','alt','rise','spin','wave'];
+        const spark=document.createElement("div");
+        spark.classList.add("sparkle",sparkles[Math.floor(Math.random()*sparkles.length)]);
+        spark.innerHTML="⭐";
+        spark.style.left=(e.pageX+Math.cos(i*Math.PI/7.5)*55)+"px";
+        spark.style.top=(e.pageY+Math.sin(i*Math.PI/7.5)*55)+"px";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},1500);
+      }
+    }
+
+    // Sparkle effect on click
+    function sparkle(e){
+      for(let i=0;i<15;i++){
+        const spark=document.createElement("div");
+        spark.classList.add("sparkle");
+        spark.innerHTML="⭐";
+        spark.style.left=(e.pageX+Math.cos(i*Math.PI/7.5)*55)+"px";
+        spark.style.top=(e.pageY+Math.sin(i*Math.PI/7.5)*55)+"px";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},1500);
+      }
+    }
+  </script>
+
+</body>
+</html>

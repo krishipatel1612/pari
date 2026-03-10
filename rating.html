@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Bonding Calculator 💖</title>
+
+<style>
+body{
+font-family:cursive;
+text-align:center;
+color:white;
+padding:20px;
+overflow-y:auto;
+}
+
+.question{
+margin:20px 0;
+}
+
+button{
+padding:10px 18px;
+margin:8px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:white;
+color:#ff1493;
+font-size:14px;
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+transition:all 0.2s ease;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 6px 16px rgba(0,0,0,0.3);
+}
+.star-option{
+  cursor:pointer;
+  font-size:24px;
+  margin:0 4px;
+  transition: transform 0.2s;
+}
+.star-option:hover{transform:scale(1.2);}
+.question.answered p{opacity:0.6;}
+
+.result{
+margin-top:30px;
+font-size:20px;
+font-weight:bold;
+}
+</style>
+</head>
+<body class="theme-rating">
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<h2>Bonding Test 😌💖</h2>
+
+<div id="questions"></div>
+
+<div class="result" id="result"></div>
+
+<script>
+
+const questions = [
+"Rate this BFF's smile 😍",
+"Life without them would be boring? 😜",
+"Rate your trust level? 🤝",
+"How's the website design? 🎨",
+"Did the surprise delight you? 😍",
+"Overall experience? 💕",
+"How strong is your bond? 💪",
+"Friendship ? 😏",
+"Could you ever ignore them? 😂",
+"BFF level? 💞"
+];
+
+let scores = {};
+
+const container = document.getElementById("questions");
+
+questions.forEach((q,index)=>{
+  let div = document.createElement("div");
+  div.className="question";
+  // create five star buttons
+  let starsHtml = "";
+  for(let s=1;s<=5;s++){
+    starsHtml += `<span class=\"star-option\" onclick=\"rate(${index},${s})\">${'⭐'.repeat(s)}</span> `;
+  }
+  div.innerHTML = `
+    <p>${q}</p>
+    ${starsHtml}
+  `;
+  container.appendChild(div);
+});
+
+function rate(index,value){
+  scores[index]=value;
+  // show a small indicator next to question when answered
+  const qDiv = container.children[index];
+  qDiv.classList.add('answered');
+
+  if(Object.keys(scores).length === questions.length){
+    let total = 0;
+    for(let key in scores){
+      total += scores[key];
+    }
+    // max possible is questions.length * 5
+    let max = questions.length * 5;
+    let percentage = Math.round((total / max) * 100);
+
+    // optional random bonus
+    let randomBonus = Math.floor(Math.random()*5);
+    percentage = percentage + randomBonus;
+    if(percentage > 100) percentage = 100;
+
+    let message = "";
+    if(percentage >= 90){
+      message = "💍 Ultimate Soul Bond Confirmed 😜💕";
+    }
+    else if(percentage >= 70){
+      message = "💞 Strong Friendship/Love Vibes 😍";
+    }
+    else if(percentage >= 50){
+      message = "😌 Cute Bond Growing...";
+    }
+    else{
+      message = "😏 Improve Bonding Needed 😂";
+    }
+
+    document.getElementById("result").innerHTML =
+      "💖 Overall Bonding: " + percentage + "% / 100 💖<br><br>" +
+      message;
+  }
+}
+
+// Unique emoji rain for rating with effects
+function createRatingEmoji(){
+  const emojis=['⭐','👏','🙏','🎊','❤️'];
+  const effects=['','sway','spin','bounce','float','pulse'];
+  const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+  const heart=document.createElement("div");
+  heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+  heart.innerHTML=emoji;
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+15+"px";
+  heart.style.animationDuration=Math.random()*3+2+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createRatingEmoji,600);
+
+</script>
+
+</body>
+</html>

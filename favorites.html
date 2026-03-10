@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Favorites 💕</title>
+  <style>
+    .fav-card{background:rgba(255,179,153,0.08);border-radius:12px;padding:12px;margin:10px;width:280px;display:inline-block;cursor:pointer;transition:all 0.3s ease;border:2px solid transparent}
+    .fav-card:hover{border-color:#ffb399;transform:translateY(-4px);box-shadow:0 8px 20px rgba(255,179,153,0.3)}
+    .fav-title{font-weight:bold;font-size:18px;color:#ffb399}
+  </style>
+</head>
+<body class="theme-favorites">
+
+<script src="audio-manager.js"></script>
+
+  <h2>Our Favorite Things 💕</h2>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Color</div>
+    <p>Pink - The color of love and our friendship ❤️</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Song</div>
+    <p>Any song that makes us smile together 🎵</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Memory</div>
+    <p>Every moment we've shared together 📸</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Food</div>
+    <p>Anything we share and laugh over 🍕</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Time</div>
+    <p>Any time spent with you 🌙</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Place</div>
+    <p>Wherever you are 🏠</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Thing About You</div>
+    <p>Everything! But especially your heart 💖</p>
+  </div>
+
+  <div class="fav-card" onclick="sparkle(event)">
+    <div class="fav-title">Favorite Quote</div>
+    <p>"Best friends forever, never apart. Always in heart." 💕</p>
+  </div>
+
+  <br><a href="bff.html"><button>Back</button></a>
+
+  <script>
+    // Unique emoji rain for favorites with effects
+    function createFavEmoji(){
+      const emojis=['💗','💖','⭐','🌟','💕'];
+      const effects=['','sway','spin','bounce','float','pulse'];
+      const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+      const heart=document.createElement("div");
+      heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+      heart.innerHTML=emoji;
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=Math.random()*20+15+"px";
+      heart.style.animationDuration=Math.random()*3+2+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove();},5000);
+    }
+    setInterval(createFavEmoji,500);
+
+    // Sparkle effect on click
+    function sparkle(e){
+      for(let i=0;i<10;i++){
+        const sparkles=['','alt','rise','spin','wave'];
+        const spark=document.createElement("div");
+        spark.classList.add("sparkle",sparkles[Math.floor(Math.random()*sparkles.length)]);
+        spark.innerHTML="💕";
+        spark.style.left=(e.pageX+Math.cos(i*Math.PI/5)*45)+"px";
+        spark.style.top=(e.pageY+Math.sin(i*Math.PI/5)*45)+"px";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},1500);
+      }
+    }
+  </script>
+
+</body>
+</html>

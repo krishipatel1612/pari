@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Poojan 💖</title>
+<style>
+body{
+margin:0;
+text-align:center;
+font-family:cursive;
+background:linear-gradient(45deg,#ff9ecf,#ff4da6);
+color:white;
+overflow:hidden;
+}
+h1{margin-top:80px;font-size:35px;}
+button{
+padding:12px 25px;
+border:none;
+border-radius:25px;
+font-size:18px;
+background:white;
+color:#ff1493;
+cursor:pointer;
+}
+.heart{
+position:fixed;
+animation:fall 5s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+<body class="theme-index">
+
+<script>
+// Gate index: require login first
+if(!sessionStorage.getItem('loggedIn')){
+  window.location.href='login.html';
+}
+</script>
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<h1>🎁 Welcome Poojan! 💖</h1>
+<p>✨ Special BFF Gift Website, Made With Love 👑💕 ✨</p>
+
+<div class="gift-box">
+  <span class="gift-bow">🎀</span>
+  <a href="memories.html">
+    <button>Start Unwrapping 💕</button>
+  </a>
+</div>
+
+<div style="margin-top:8px">
+  <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+15+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+}
+setInterval(createHeart,500);
+
+// Unique emojis for index with varied effects
+const effectsHeart=['','sway','spin','bounce','float','pulse'];
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.heart').forEach(h=>{
+    h.classList.add(effectsHeart[Math.floor(Math.random()*effectsHeart.length)]);
+  });
+});
+
+function logout(){
+  sessionStorage.removeItem('loggedIn');
+  sessionStorage.removeItem('username');
+  window.location.href='login.html';
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Krishi Favourite Test 💖</title>
+
+<style>
+body{
+text-align:center;
+font-family:cursive;
+background:linear-gradient(45deg,#ff9ecf,#ff66b2);
+color:white;
+margin:0;
+padding:20px;
+}
+button{
+padding:10px 15px;
+margin:6px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff1493;
+cursor:pointer;
+}
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+</style>
+</head>
+<body class="theme-game">
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+<br><br><br><br><br><br><br>
+<h2>Get To Know Your Best Friend 😜💖</h2>
+
+<div id="quiz"></div>
+<div id="result"></div>
+<div id="feedback" style="display:none; margin-top:20px; font-size:18px; font-weight:bold;"></div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+let score=0;
+let q=0;
+
+let questions=[
+{q:"Favorite Color?", options:["Black 🖤","Pink 💕","Sky Blue 💙","Lavender 💜"], answer:0},
+{q:"Favorite Food?", options:["Pizza 🍕","Snacks 🌮","Chocolate 🍫","Pasta 🍝"], answer:2},
+{q:"Favorite Music?", options:["Sad Songs 😢","Calm Vibes 🎹","Upbeat 💃","Romantic 🎶"], answer:1},
+{q:"In Free Time?", options:["Social Media 📱","Sleep 😴","Creative Work 🎨","Reading 📚"], answer:0},
+{q:"When You Say 'Fine'?", options:["Actually fine 😌","A bit upset 😏","Very upset 😜","Mood swinging 😂"], answer:3},
+{q:"Favorite Weather?", options:["Rainy 🌧","Snowy ❄️","Sunny ☀️","Cloudy ☁️"], answer:1},
+{q:"Favorite Movie Genre?", options:["Horror 👻","Romantic 💕","Comedy 😂","Action 🔥"], answer:3},
+{q:"Favorite Time of Day?", options:["Morning 🌅","Afternoon ☀️","Evening 🌇","Late Night 🌙"], answer:3},
+{q:"Best Surprise?", options:["Chocolate 🍫","Sweet Message 💌","A Gift 🎁","A Call 📞"], answer:0},
+{q:"When Silent & Thinking?", options:["Nothing 😇","Wants attention 😌","A bit annoyed 😜","Planning mischief 😂"], answer:2}
+];
+
+function loadQuestion(){
+if(q<questions.length){
+let data=questions[q];
+let html="<h3>"+data.q+"</h3>";
+for(let i=0;i<data.options.length;i++){
+html+=`<button onclick="check(${i})">${data.options[i]}</button>`;
+}
+document.getElementById("quiz").innerHTML=html;
+}
+else{
+showResult();
+}
+}
+
+function check(i){
+let feedback = document.getElementById("feedback");
+if(i === questions[q].answer){
+    feedback.innerHTML = "Correct! ✅";
+    feedback.style.color = "green";
+    score++;
+}else{
+    feedback.innerHTML = "Wrong! ❌ The correct answer is: " + questions[q].options[questions[q].answer];
+    feedback.style.color = "red";
+}
+feedback.style.display = "block";
+setTimeout(() => {
+    feedback.style.display = "none";
+    q++;
+    loadQuestion();
+}, 1000);
+}
+
+function showResult(){
+let msg="";
+if(score>=8){
+msg="🔥 Amazing! "+score+"/10 😍<br>You Really Know Your Best Friend! 💖";
+startConfetti();
+}
+else if(score>=5){
+msg="😌 Score: "+score+"/10<br>Time for a BFF catch-up! 😂";
+}
+else{
+msg="😂 Score: "+score+"/10<br>Let's spend more time together! 😜";
+}
+
+document.getElementById("quiz").innerHTML="";
+document.getElementById("result").innerHTML=msg + "<br><br><a href='surprise.html'><button>Final Surprise 💕</button></a>";
+}
+
+loadQuestion();
+
+// Unique emoji rain for game with effects
+function createGameEmoji(){
+  const emojis=['🎮','🧠','🎯','⭐','🏆'];
+  const effects=['','sway','spin','bounce','float','pulse'];
+  const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+  const heart=document.createElement("div");
+  heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+  heart.innerHTML=emoji;
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+15+"px";
+  heart.style.animationDuration=Math.random()*3+2+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>{heart.remove();},7000);
+}
+setInterval(createGameEmoji,700);
+
+/* Simple Confetti */
+function startConfetti(){
+let canvas=document.getElementById("confetti");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+for(let i=0;i<150;i++){
+ctx.fillStyle="white";
+ctx.fillRect(Math.random()*canvas.width,Math.random()*canvas.height,5,5);
+}
+}
+</script>
+
+</body>
+</html>

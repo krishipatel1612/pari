@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles.css">
+<title>Login — Friendly Gift</title>
+<style>
+body{display:flex;align-items:center;justify-content:center;height:100vh;flex-direction:column;gap:12px}
+.login-card{background:rgba(255,255,255,0.03);padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.5);text-align:center;width:320px}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.08);margin:8px 0;background:transparent;color:inherit}
+button{padding:10px 16px;border-radius:12px;border:none;background:#ff1493;color:white;font-weight:bold}
+.small{font-size:13px;opacity:0.9}
+</style>
+</head>
+<body class="theme-index">
+
+<div class="login-card">
+  <h2>Welcome</h2>
+  <p class="small">Please sign in to open your surprise</p>
+  <input id="name" placeholder="Your nickname" autocomplete="off">
+  <input id="code" placeholder="Enter secret code" type="password" autocomplete="off">
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+    <button onclick="doLogin()">Enter</button>
+  </div>
+  <p class="small" style="margin-top:10px">Tip: you can just enter any nickname; code can be empty.</p>
+</div>
+
+<script>
+function doLogin(){
+  const name=document.getElementById('name').value.trim() || 'Friend';
+  // Optional simple code validation (accept any or use 'bff')
+  const code=document.getElementById('code').value.trim();
+  // Accept empty or 'bff'
+  if(code !== 'baby' && code !== 'bff'){
+    alert('Wrong code — try again or leave it blank');
+    return;
+  }
+  sessionStorage.setItem('loggedIn','true');
+  sessionStorage.setItem('username',name);
+  // go to index
+  window.location.href='index.html';
+}
+
+// if already logged in, skip login
+if(sessionStorage.getItem('loggedIn')){
+  window.location.href='index.html';
+}
+</script>
+
+</body>
+</html>

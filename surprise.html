@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="styles.css">
+	<title>Surprise 💖</title>
+</head>
+<body class="theme-surprise">
+
+<script src="audio-manager.js"></script>
+
+	<audio class="bg-music" autoplay loop>
+		<source src="music.mp3" type="audio/mpeg">
+	</audio>
+
+	<h2>Final Surprise 💖</h2>
+	<p>Enter the secret password to unlock the surprise:</p>
+	<input id="pass" placeholder="Type the secret word" style="padding:10px;border-radius:10px;border:none;" />
+	<button onclick="checkPass()">Unlock 💕</button>
+
+	<div id="secret" style="margin-top:18px"></div>
+
+	<br><a href="index.html"><button>Back Home</button></a>
+
+	<script>
+	function checkPass(){
+		let p=document.getElementById("pass").value.toLowerCase();
+
+		if(p==="gadhe"){
+			document.getElementById("secret").innerHTML=
+			"<h3>Unlocked! 😍💖</h3>\
+			<p>\
+			You are my permanent best friend 💕<br><br>\
+			Silly or hero,<br>\
+			You went from zero to my hero 😜💗<br><br>\
+			Thank you for being in my life 💖<br>\
+			Forever yours - Krishi 👑\
+			</p>\
+			<br><a href='escape.html'><button>Try To Escape 😂</button></a>";
+		}
+		else{
+			document.getElementById("secret").innerHTML=
+			"<p>Wrong Password ❌<br>Access Denied 😌</p>";
+		}
+	}
+
+	// Unique emoji rain for surprise with effects
+	function createSurpriseEmoji(){
+		const emojis=['💕','🎁','✨','💌','🌹'];
+		const effects=['','sway','spin','bounce','float','pulse'];
+		const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+		const heart=document.createElement("div");
+		heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+		heart.innerHTML=emoji;
+		heart.style.left=Math.random()*100+"vw";
+		heart.style.fontSize=Math.random()*20+15+"px";
+		heart.style.animationDuration=Math.random()*3+2+"s";
+		document.body.appendChild(heart);
+		setTimeout(()=>{heart.remove();},5000);
+	}
+	setInterval(createSurpriseEmoji,650);
+	</script>
+
+</body>
+</html>

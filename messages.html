@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <title>Sweet Messages 💌</title>
+  <style>
+    .message-box{background:rgba(245,169,169,0.08);border-radius:12px;padding:16px;margin:14px;max-width:600px;border-left:4px solid #f5a9a9;cursor:pointer;transition:all 0.3s ease}
+    .message-box:hover{transform:scale(1.02);box-shadow:0 8px 24px rgba(245,169,169,0.3)}
+    .sender{font-weight:bold;color:#f5a9a9;font-size:14px}
+  </style>
+</head>
+<body class="theme-messages">
+
+<script src="audio-manager.js"></script>
+
+<audio class="bg-music" autoplay loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+  <h2>Messages From The Heart 💌</h2>
+
+  <div class="message-box" onclick="sparkle(event)">
+    <div class="sender">To You:</div>
+    <p>Thank you for being my constant. No matter how far apart, you're always just one heartbeat away. 💕</p>
+  </div>
+
+  <div class="message-box" onclick="sparkle(event)">
+    <div class="sender">From Your Best Friend:</div>
+    <p>You make boring days into adventures and sad moments into reasons to smile. You're my favorite person. 😊</p>
+  </div>
+
+  <div class="message-box" onclick="sparkle(event)">
+    <div class="sender">To My Favorite Silly:</div>
+    <p>Your laugh is contagious, your heart is pure, and your friendship is everything to me. Forever grateful. 🌟</p>
+  </div>
+
+  <div class="message-box" onclick="sparkle(event)">
+    <div class="sender">In Times of Silence:</div>
+    <p>We don't need words. A smile, a glance, a moment together - it says everything. That's real friendship. 🤝</p>
+  </div>
+
+  <div class="message-box" onclick="sparkle(event)">
+    <div class="sender">Always Remember:</div>
+    <p>You are loved, appreciated, and cherished more than you know. Thank you for being YOU. 💖</p>
+  </div>
+
+  <br><a href="bff.html"><button>Back</button></a>
+
+  <script>
+    // Unique emoji rain for messages with effects
+    function createMessageEmoji(){
+      const emojis=['💌','💕','💖','💝','✨'];
+      const effects=['','sway','spin','bounce','float','pulse'];
+      const emoji=emojis[Math.floor(Math.random()*emojis.length)];
+      const heart=document.createElement("div");
+      heart.classList.add("heart",effects[Math.floor(Math.random()*effects.length)]);
+      heart.innerHTML=emoji;
+      heart.style.left=Math.random()*100+"vw";
+      heart.style.fontSize=Math.random()*18+14+"px";
+      heart.style.animationDuration=Math.random()*3+2+"s";
+      document.body.appendChild(heart);
+      setTimeout(()=>{heart.remove();},5000);
+    }
+    setInterval(createMessageEmoji,700);
+
+    // Sparkle effect on click
+    function sparkle(e){
+      for(let i=0;i<12;i++){
+        const sparkles=['','alt','rise','spin','wave'];
+        const spark=document.createElement("div");
+        spark.classList.add("sparkle",sparkles[Math.floor(Math.random()*sparkles.length)]);
+        spark.innerHTML="✨";
+        spark.style.left=(e.pageX+Math.cos(i*Math.PI/6)*50)+"px";
+        spark.style.top=(e.pageY+Math.sin(i*Math.PI/6)*50)+"px";
+        document.body.appendChild(spark);
+        setTimeout(()=>{spark.remove();},1500);
+      }
+    }
+  </script>
+
+</body>
+</html>
